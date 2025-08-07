@@ -1,0 +1,116 @@
+# 🚀 Solana Token Swap Script via Jupiter Aggregator API
+
+A simple Node.js script to perform token swaps on the Solana mainnet using Jupiter Aggregator v6. Ideal for backend integrations, trading bots, or learning Solana DeFi interactions.
+
+---
+
+## 📦 Features
+
+- ✅ Quote and execute token swaps via Jupiter API
+- 🔐 Private key securely managed using `.env`
+- 🔁 Supports `VersionedTransaction` with Anchor wallet signing
+- 🌐 Uses `axios` for robust HTTP requests
+- 💬 Clean console logs and `solscan.io` transaction preview
+
+---
+
+## 🛠️ Requirements
+
+- Node.js v16+
+- Yarn or npm
+- Solana CLI (optional for key management)
+
+---
+
+## 📁 Project Setup
+
+1. **Clone the repo** (or copy the script into your project)
+
+2. **Install dependencies**
+
+```bash
+npm install
+# or
+yarn install
+```
+
+3. **Create `.env` file**
+
+```bash
+touch .env
+```
+
+Add your base58 encoded private key to the `.env` file:
+
+```
+PRIVATE_KEY=your_base58_encoded_private_key_here
+```
+
+⚠️ **Warning:** Never commit your `.env` file or private key to version control!
+
+---
+
+## 🧪 How to Use
+
+```bash
+node swap.js
+```
+
+Make sure you’ve funded the wallet with the correct token (`inputMint`) and sufficient SOL for gas fees.
+
+---
+
+## 🔍 Example: Swapping SOL → USDC
+
+This script currently fetches a swap quote from:
+- **Input Token (SOL)**: `So11111111111111111111111111111111111111112`
+- **Output Token (USDC)**: `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`
+- **Amount**: `100000000` (equivalent to `1 SOL`)
+- **Slippage**: `0.5%` (50 Bps)
+
+Transaction is signed and sent using your provided wallet.
+
+---
+
+## 📊 Output
+
+- Console logs the full quote JSON
+- Displays the raw deserialized transaction
+- Final transaction link on [Solscan](https://solscan.io)
+
+---
+
+## 🧰 Technologies Used
+
+- [`@solana/web3.js`](https://www.npmjs.com/package/@solana/web3.js)
+- [`@project-serum/anchor`](https://www.npmjs.com/package/@project-serum/anchor)
+- [`axios`](https://www.npmjs.com/package/axios)
+- [`bs58`](https://www.npmjs.com/package/bs58)
+- [`dotenv`](https://www.npmjs.com/package/dotenv)
+
+---
+
+## 🚧 Troubleshooting
+
+- **Signature verification failed?**
+  - Make sure the private key is correct and matches the public key you’re passing.
+
+- **Rate limits or swap fails?**
+  - Jupiter API may reject too frequent or large swap requests. Add delays or scale down volume.
+
+- **Transaction not confirmed?**
+  - Check Solana RPC health or try a custom RPC provider for better reliability.
+
+---
+
+## 🤝 Credits
+
+- Jupiter Aggregator API [https://jup.ag](https://jup.ag)
+- Solana Labs for the powerful Web3 SDK
+- Serum/Anchor community for wallet support utilities
+
+---
+
+## 📄 License
+
+MIT – Do whatever you want, just don’t leak your private key 😅
